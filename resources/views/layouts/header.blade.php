@@ -35,6 +35,20 @@
                 
                 <li><a href="#blog-section" class="nav-link">Blog</a></li>
                 <li><a href="#contact-section" class="nav-link">Contact</a></li>
+                
+                @guest
+                    <li><a href="{{ route('login') }}" class="nav-link">Login</a></li>
+                    <li><a href="{{ route('register') }}" class="nav-link text-primary">Register</a></li>
+                @else
+                    <li><a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a></li>
+                    <li>
+                        <a href="#" class="nav-link" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                            @csrf
+                        </form>
+                    </li>
+                @endguest
+
                 <li class="social"><a href="#contact-section" class="nav-link"><span class="icon-facebook"></span></a></li>
                 <li class="social"><a href="#contact-section" class="nav-link"><span class="icon-twitter"></span></a></li>
                 <li class="social"><a href="#contact-section" class="nav-link"><span class="icon-linkedin"></span></a></li>
